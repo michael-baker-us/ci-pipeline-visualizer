@@ -1,0 +1,20 @@
+stages:
+  - build
+  - test
+  - deploy
+
+compile:
+  stage: build
+  script: make
+
+lint:
+  stage: test
+  script: make lint
+
+unit:
+  stage: test
+  script: make test
+
+release:
+  stage: deploy
+  script: make release

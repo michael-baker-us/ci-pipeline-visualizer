@@ -1,0 +1,43 @@
+stages:
+  - build
+  - test
+  - deploy
+
+compile:
+  stage: build
+  script: make
+  artifacts:
+    paths:
+      - bin/
+
+assets:
+  stage: build
+  script: make assets
+  artifacts:
+    paths:
+      - public/
+
+# Explicit dependencies -> consumes only compile's artifacts (solid edge).
+unit:
+  stage: test
+  dependencies:
+    - compile
+  script: make test
+
+# No dependencies key -> implicitly consumes ALL earlier-stage producers
+# (compile + assets), rendered dashed.
+e2e:
+  stage: test
+  script: make e2e
+
+# dependencies: [] -> download nothing.
+lint:
+  stage: test
+  dependencies: []
+  script: make lint
+
+deploy:
+  stage: deploy
+  dependencies:
+    - assets
+  script: make deploy

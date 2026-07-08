@@ -1,0 +1,34 @@
+stages:
+  - test
+  - deploy
+
+# Level 1 template.
+.base:
+  image: alpine:latest
+  variables:
+    LEVEL: base
+    SHARED: from-base
+  tags:
+    - docker
+
+# Level 2 template extending the level-1 template.
+.tested:
+  extends: .base
+  stage: test
+  variables:
+    LEVEL: tested
+  script:
+    - make test
+
+# Concrete job extending the 2-level chain; overrides one variable and the
+# tags array (arrays replace, maps deep-merge).
+integration:
+  extends: .tested
+  variables:
+    SUITE: integration
+  tags:
+    - big-runner
+
+deploy:
+  stage: deploy
+  script: make deploy

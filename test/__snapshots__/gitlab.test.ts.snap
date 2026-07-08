@@ -1,0 +1,299 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`GitLab parser — model snapshots > dependencies matches snapshot 1`] = `
+{
+  "issues": [],
+  "jobs": [
+    {
+      "artifacts": {
+        "consumes": [],
+        "produces": [
+          "compile",
+        ],
+      },
+      "condition": undefined,
+      "id": "compile",
+      "name": "compile",
+      "needs": [],
+      "stage": "build",
+    },
+    {
+      "artifacts": {
+        "consumes": [],
+        "produces": [
+          "assets",
+        ],
+      },
+      "condition": undefined,
+      "id": "assets",
+      "name": "assets",
+      "needs": [],
+      "stage": "build",
+    },
+    {
+      "artifacts": {
+        "consumes": [
+          "compile",
+        ],
+        "produces": [],
+      },
+      "condition": undefined,
+      "id": "unit",
+      "name": "unit",
+      "needs": [
+        "compile",
+        "assets",
+      ],
+      "stage": "test",
+    },
+    {
+      "artifacts": {
+        "consumes": [
+          "compile",
+          "assets",
+        ],
+        "implicitConsumes": [
+          "compile",
+          "assets",
+        ],
+        "produces": [],
+      },
+      "condition": undefined,
+      "id": "e2e",
+      "name": "e2e",
+      "needs": [
+        "compile",
+        "assets",
+      ],
+      "stage": "test",
+    },
+    {
+      "artifacts": {
+        "consumes": [],
+        "produces": [],
+      },
+      "condition": undefined,
+      "id": "lint",
+      "name": "lint",
+      "needs": [
+        "compile",
+        "assets",
+      ],
+      "stage": "test",
+    },
+    {
+      "artifacts": {
+        "consumes": [
+          "assets",
+        ],
+        "produces": [],
+      },
+      "condition": undefined,
+      "id": "deploy",
+      "name": "deploy",
+      "needs": [
+        "unit",
+        "e2e",
+        "lint",
+      ],
+      "stage": "deploy",
+    },
+  ],
+  "name": "dependencies",
+  "source": "gitlab",
+}
+`;
+
+exports[`GitLab parser — model snapshots > extends matches snapshot 1`] = `
+{
+  "issues": [],
+  "jobs": [
+    {
+      "artifacts": {
+        "consumes": [],
+        "produces": [],
+      },
+      "condition": undefined,
+      "id": "integration",
+      "name": "integration",
+      "needs": [],
+      "stage": "test",
+    },
+    {
+      "artifacts": {
+        "consumes": [],
+        "produces": [],
+      },
+      "condition": undefined,
+      "id": "deploy",
+      "name": "deploy",
+      "needs": [
+        "integration",
+      ],
+      "stage": "deploy",
+    },
+  ],
+  "name": "extends",
+  "source": "gitlab",
+}
+`;
+
+exports[`GitLab parser — model snapshots > include-main matches snapshot 1`] = `
+{
+  "issues": [],
+  "jobs": [
+    {
+      "artifacts": {
+        "consumes": [],
+        "produces": [
+          "build",
+        ],
+      },
+      "condition": undefined,
+      "id": "build",
+      "name": "build",
+      "needs": [],
+      "stage": "build",
+    },
+    {
+      "artifacts": {
+        "consumes": [
+          "build",
+        ],
+        "implicitConsumes": [
+          "build",
+        ],
+        "produces": [],
+      },
+      "condition": undefined,
+      "id": "test",
+      "name": "test",
+      "needs": [
+        "build",
+      ],
+      "stage": "test",
+    },
+  ],
+  "name": "include-main",
+  "source": "gitlab",
+}
+`;
+
+exports[`GitLab parser — model snapshots > needs-override matches snapshot 1`] = `
+{
+  "issues": [],
+  "jobs": [
+    {
+      "artifacts": {
+        "consumes": [],
+        "produces": [],
+      },
+      "condition": undefined,
+      "id": "compile",
+      "name": "compile",
+      "needs": [],
+      "stage": "build",
+    },
+    {
+      "artifacts": {
+        "consumes": [],
+        "produces": [],
+      },
+      "condition": undefined,
+      "id": "fast-test",
+      "name": "fast-test",
+      "needs": [
+        "compile",
+      ],
+      "stage": "test",
+    },
+    {
+      "artifacts": {
+        "consumes": [],
+        "produces": [],
+      },
+      "condition": undefined,
+      "id": "slow-test",
+      "name": "slow-test",
+      "needs": [
+        "compile",
+      ],
+      "stage": "test",
+    },
+    {
+      "artifacts": {
+        "consumes": [],
+        "produces": [],
+      },
+      "condition": undefined,
+      "id": "notify",
+      "name": "notify",
+      "needs": [],
+      "stage": "deploy",
+    },
+  ],
+  "name": "needs-override",
+  "source": "gitlab",
+}
+`;
+
+exports[`GitLab parser — model snapshots > stages-only matches snapshot 1`] = `
+{
+  "issues": [],
+  "jobs": [
+    {
+      "artifacts": {
+        "consumes": [],
+        "produces": [],
+      },
+      "condition": undefined,
+      "id": "compile",
+      "name": "compile",
+      "needs": [],
+      "stage": "build",
+    },
+    {
+      "artifacts": {
+        "consumes": [],
+        "produces": [],
+      },
+      "condition": undefined,
+      "id": "lint",
+      "name": "lint",
+      "needs": [
+        "compile",
+      ],
+      "stage": "test",
+    },
+    {
+      "artifacts": {
+        "consumes": [],
+        "produces": [],
+      },
+      "condition": undefined,
+      "id": "unit",
+      "name": "unit",
+      "needs": [
+        "compile",
+      ],
+      "stage": "test",
+    },
+    {
+      "artifacts": {
+        "consumes": [],
+        "produces": [],
+      },
+      "condition": undefined,
+      "id": "release",
+      "name": "release",
+      "needs": [
+        "lint",
+        "unit",
+      ],
+      "stage": "deploy",
+    },
+  ],
+  "name": "stages-only",
+  "source": "gitlab",
+}
+`;

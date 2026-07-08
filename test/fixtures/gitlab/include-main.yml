@@ -1,0 +1,15 @@
+include:
+  - local: include-templates.yml
+
+build:
+  stage: build
+  extends: .node
+  script: npm run build
+  artifacts:
+    paths:
+      - dist/
+
+test:
+  stage: test
+  extends: .node
+  script: npm test

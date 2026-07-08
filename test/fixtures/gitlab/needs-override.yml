@@ -1,0 +1,25 @@
+stages:
+  - build
+  - test
+  - deploy
+
+compile:
+  stage: build
+  script: make
+
+# Has explicit needs -> starts as soon as compile is done, ignoring stage order
+# (does NOT wait for the other test-stage jobs).
+fast-test:
+  stage: test
+  needs: [compile]
+  script: make fast
+
+slow-test:
+  stage: test
+  script: make slow
+
+# Empty needs -> starts immediately, no dependencies at all.
+notify:
+  stage: deploy
+  needs: []
+  script: make notify

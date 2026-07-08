@@ -1,0 +1,9 @@
+# Included file: provides a reusable template and a shared stage list.
+stages:
+  - build
+  - test
+
+.node:
+  image: node:20
+  variables:
+    NODE_ENV: ci
