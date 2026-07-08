@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`terminal summary > summarizes the fan-out pipeline 1`] = `
+"fanout.yml — 5 jobs, 3 layers, max parallelism 3
+Layers: [install] -> [lint, typecheck, unit] -> [package]
+Issues: 0"
+`;

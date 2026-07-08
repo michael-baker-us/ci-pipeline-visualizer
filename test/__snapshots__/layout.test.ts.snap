@@ -1,0 +1,41 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`layout — determinism > coordinates snapshot (fan-out) 1`] = `
+[
+  {
+    "id": "install",
+    "layer": 0,
+    "order": 0,
+    "x": 0,
+    "y": 84,
+  },
+  {
+    "id": "lint",
+    "layer": 1,
+    "order": 0,
+    "x": 280,
+    "y": 0,
+  },
+  {
+    "id": "typecheck",
+    "layer": 1,
+    "order": 1,
+    "x": 280,
+    "y": 84,
+  },
+  {
+    "id": "unit",
+    "layer": 1,
+    "order": 2,
+    "x": 280,
+    "y": 168,
+  },
+  {
+    "id": "package",
+    "layer": 2,
+    "order": 0,
+    "x": 560,
+    "y": 84,
+  },
+]
+`;
