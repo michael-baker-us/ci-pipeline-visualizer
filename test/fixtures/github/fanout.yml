@@ -1,0 +1,27 @@
+name: fanout
+on: [push]
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - run: npm ci
+  lint:
+    needs: install
+    runs-on: ubuntu-latest
+    steps:
+      - run: npm run lint
+  typecheck:
+    needs: install
+    runs-on: ubuntu-latest
+    steps:
+      - run: npm run typecheck
+  unit:
+    needs: install
+    runs-on: ubuntu-latest
+    steps:
+      - run: npm test
+  package:
+    needs: [lint, typecheck, unit]
+    runs-on: ubuntu-latest
+    steps:
+      - run: npm pack

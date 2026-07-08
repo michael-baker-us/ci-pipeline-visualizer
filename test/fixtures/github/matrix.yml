@@ -1,0 +1,25 @@
+name: matrix
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - run: npm run build
+  test:
+    needs: build
+    strategy:
+      matrix:
+        node: [18, 20]
+        os: [ubuntu, windows]
+        include:
+          - node: 20
+            os: ubuntu
+            coverage: true
+          - node: 22
+            os: ubuntu
+        exclude:
+          - node: 18
+            os: windows
+    runs-on: ${{ matrix.os }}-latest
+    steps:
+      - run: npm test

@@ -1,0 +1,375 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`GitHub parser — model snapshots > artifacts matches snapshot 1`] = `
+{
+  "issues": [
+    {
+      "jobs": [
+        "report",
+      ],
+      "kind": "orphaned-artifact",
+      "message": "artifact "coverage" is consumed (e.g. by "report") but never produced",
+    },
+  ],
+  "jobs": [
+    {
+      "artifacts": {
+        "consumes": [],
+        "produces": [
+          "dist",
+        ],
+      },
+      "condition": undefined,
+      "id": "build",
+      "name": "build",
+      "needs": [],
+    },
+    {
+      "artifacts": {
+        "consumes": [
+          "dist",
+        ],
+        "produces": [],
+      },
+      "condition": undefined,
+      "id": "e2e",
+      "name": "e2e",
+      "needs": [
+        "build",
+      ],
+    },
+    {
+      "artifacts": {
+        "consumes": [
+          "coverage",
+        ],
+        "produces": [],
+      },
+      "condition": undefined,
+      "id": "report",
+      "name": "report",
+      "needs": [
+        "e2e",
+      ],
+    },
+  ],
+  "name": "artifacts",
+  "source": "github",
+}
+`;
+
+exports[`GitHub parser — model snapshots > chain matches snapshot 1`] = `
+{
+  "issues": [],
+  "jobs": [
+    {
+      "artifacts": {
+        "consumes": [],
+        "produces": [],
+      },
+      "condition": undefined,
+      "id": "lint",
+      "name": "lint",
+      "needs": [],
+    },
+    {
+      "artifacts": {
+        "consumes": [],
+        "produces": [],
+      },
+      "condition": undefined,
+      "id": "build",
+      "name": "build",
+      "needs": [
+        "lint",
+      ],
+    },
+    {
+      "artifacts": {
+        "consumes": [],
+        "produces": [],
+      },
+      "condition": undefined,
+      "id": "deploy",
+      "name": "deploy",
+      "needs": [
+        "build",
+      ],
+    },
+  ],
+  "name": "chain",
+  "source": "github",
+}
+`;
+
+exports[`GitHub parser — model snapshots > cycle matches snapshot 1`] = `
+{
+  "issues": [
+    {
+      "jobs": [
+        "a",
+        "c",
+        "b",
+        "a",
+      ],
+      "kind": "cycle",
+      "message": "dependency cycle: a -> c -> b -> a",
+    },
+  ],
+  "jobs": [
+    {
+      "artifacts": {
+        "consumes": [],
+        "produces": [],
+      },
+      "condition": undefined,
+      "id": "a",
+      "name": "a",
+      "needs": [
+        "c",
+      ],
+    },
+    {
+      "artifacts": {
+        "consumes": [],
+        "produces": [],
+      },
+      "condition": undefined,
+      "id": "b",
+      "name": "b",
+      "needs": [
+        "a",
+      ],
+    },
+    {
+      "artifacts": {
+        "consumes": [],
+        "produces": [],
+      },
+      "condition": undefined,
+      "id": "c",
+      "name": "c",
+      "needs": [
+        "b",
+      ],
+    },
+  ],
+  "name": "cycle",
+  "source": "github",
+}
+`;
+
+exports[`GitHub parser — model snapshots > fanout matches snapshot 1`] = `
+{
+  "issues": [],
+  "jobs": [
+    {
+      "artifacts": {
+        "consumes": [],
+        "produces": [],
+      },
+      "condition": undefined,
+      "id": "install",
+      "name": "install",
+      "needs": [],
+    },
+    {
+      "artifacts": {
+        "consumes": [],
+        "produces": [],
+      },
+      "condition": undefined,
+      "id": "lint",
+      "name": "lint",
+      "needs": [
+        "install",
+      ],
+    },
+    {
+      "artifacts": {
+        "consumes": [],
+        "produces": [],
+      },
+      "condition": undefined,
+      "id": "typecheck",
+      "name": "typecheck",
+      "needs": [
+        "install",
+      ],
+    },
+    {
+      "artifacts": {
+        "consumes": [],
+        "produces": [],
+      },
+      "condition": undefined,
+      "id": "unit",
+      "name": "unit",
+      "needs": [
+        "install",
+      ],
+    },
+    {
+      "artifacts": {
+        "consumes": [],
+        "produces": [],
+      },
+      "condition": undefined,
+      "id": "package",
+      "name": "package",
+      "needs": [
+        "lint",
+        "typecheck",
+        "unit",
+      ],
+    },
+  ],
+  "name": "fanout",
+  "source": "github",
+}
+`;
+
+exports[`GitHub parser — model snapshots > matrix matches snapshot 1`] = `
+{
+  "issues": [],
+  "jobs": [
+    {
+      "artifacts": {
+        "consumes": [],
+        "produces": [],
+      },
+      "condition": undefined,
+      "id": "build",
+      "name": "build",
+      "needs": [],
+    },
+    {
+      "artifacts": {
+        "consumes": [],
+        "produces": [],
+      },
+      "condition": undefined,
+      "id": "test (node 18, os ubuntu)",
+      "matrixGroup": "test",
+      "name": "test (node 18, os ubuntu)",
+      "needs": [
+        "build",
+      ],
+    },
+    {
+      "artifacts": {
+        "consumes": [],
+        "produces": [],
+      },
+      "condition": undefined,
+      "id": "test (node 20, os ubuntu, coverage true)",
+      "matrixGroup": "test",
+      "name": "test (node 20, os ubuntu, coverage true)",
+      "needs": [
+        "build",
+      ],
+    },
+    {
+      "artifacts": {
+        "consumes": [],
+        "produces": [],
+      },
+      "condition": undefined,
+      "id": "test (node 20, os windows)",
+      "matrixGroup": "test",
+      "name": "test (node 20, os windows)",
+      "needs": [
+        "build",
+      ],
+    },
+    {
+      "artifacts": {
+        "consumes": [],
+        "produces": [],
+      },
+      "condition": undefined,
+      "id": "test (node 22, os ubuntu)",
+      "matrixGroup": "test",
+      "name": "test (node 22, os ubuntu)",
+      "needs": [
+        "build",
+      ],
+    },
+  ],
+  "name": "matrix",
+  "source": "github",
+}
+`;
+
+exports[`GitHub parser — model snapshots > reusable matches snapshot 1`] = `
+{
+  "issues": [],
+  "jobs": [
+    {
+      "artifacts": {
+        "consumes": [],
+        "produces": [],
+      },
+      "condition": undefined,
+      "id": "build",
+      "name": "build",
+      "needs": [],
+    },
+    {
+      "artifacts": {
+        "consumes": [],
+        "produces": [],
+      },
+      "condition": undefined,
+      "id": "deploy",
+      "name": "./.github/workflows/deploy.yml",
+      "needs": [
+        "build",
+      ],
+    },
+  ],
+  "name": "reusable",
+  "source": "github",
+}
+`;
+
+exports[`GitHub parser — model snapshots > unknown-needs matches snapshot 1`] = `
+{
+  "issues": [
+    {
+      "jobs": [
+        "deploy",
+        "pubish",
+      ],
+      "kind": "unknown-needs",
+      "message": "job "deploy" needs unknown job "pubish"",
+    },
+  ],
+  "jobs": [
+    {
+      "artifacts": {
+        "consumes": [],
+        "produces": [],
+      },
+      "condition": undefined,
+      "id": "build",
+      "name": "build",
+      "needs": [],
+    },
+    {
+      "artifacts": {
+        "consumes": [],
+        "produces": [],
+      },
+      "condition": undefined,
+      "id": "deploy",
+      "name": "deploy",
+      "needs": [
+        "pubish",
+      ],
+    },
+  ],
+  "name": "unknown-needs",
+  "source": "github",
+}
+`;
