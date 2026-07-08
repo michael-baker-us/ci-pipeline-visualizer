@@ -1,0 +1,27 @@
+name: diamond
+on: [push]
+jobs:
+  A:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo A
+  B1:
+    needs: A
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo B1
+  B2:
+    needs: B1
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo B2
+  C:
+    needs: A
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo C
+  D:
+    needs: [B2, C]
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo D

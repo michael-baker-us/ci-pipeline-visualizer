@@ -1,0 +1,7 @@
+[
+  { "name": "build", "duration": 30 },
+  { "name": "test (18, ubuntu)", "duration": 120 },
+  { "name": "test (20, ubuntu)", "duration": 90 },
+  { "name": "test (20, windows)", "duration": 200 },
+  { "name": "test (22, ubuntu)", "duration": 60 }
+]

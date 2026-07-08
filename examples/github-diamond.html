@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>diamond — pipeline</title>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+         background: #f6f7f9; color: #1b1f24; }
+  header { padding: 10px 16px; border-bottom: 1px solid #d8dbe0; background: #fff;
+           display: flex; gap: 16px; align-items: baseline; }
+  header h1 { font-size: 15px; margin: 0; font-weight: 600; }
+  header .hint { color: #6a737d; font-size: 12px; }
+  #stage { width: 100vw; height: calc(100vh - 44px); overflow: hidden; cursor: grab; }
+  #stage.grabbing { cursor: grabbing; }
+  svg { width: 100%; height: 100%; display: block; }
+  .card-rect { fill: #fff; stroke: #c2c8d0; stroke-width: 1.5; }
+  .card-name { font-weight: 600; fill: #1b1f24; }
+  .card-stage { fill: #6a737d; font-size: 11px; }
+  .card-dur { fill: #444c56; font-size: 11px; font-variant-numeric: tabular-nums; }
+  .card.critical .card-rect { stroke: #d93025; stroke-width: 2.5; }
+  .edge { fill: none; stroke: #9aa4b2; stroke-width: 1.5; }
+  .edge.needs.critical { stroke: #d93025; stroke-width: 3; }
+  .edge.artifact { stroke: #7b61ff; stroke-dasharray: 5 4; stroke-width: 1.4; }
+  .edge.artifact.implicit { stroke: #b3a7f2; opacity: 0.7; }
+  .artifact-label { fill: #7b61ff; font-size: 10px; text-anchor: middle; }
+  .matrix-box { fill: rgba(123,97,255,0.06); stroke: #b9a9f5; stroke-dasharray: 3 3; }
+  .matrix-label { fill: #7b61ff; font-size: 11px; font-weight: 600; }
+  .dim { opacity: 0.12; transition: opacity 0.12s; }
+  .card, .edge { transition: opacity 0.12s; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #0d1117; color: #e6edf3; }
+    header { background: #161b22; border-color: #30363d; }
+    header .hint { color: #8b949e; }
+    #stage { }
+    .card-rect { fill: #161b22; stroke: #30363d; }
+    .card-name { fill: #e6edf3; }
+    .card-stage { fill: #8b949e; }
+    .card-dur { fill: #adbac7; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>diamond — pipeline</h1>
+  <span class="hint">drag to pan · scroll to zoom · click a job to trace its lineage</span>
+</header>
+<div id="stage">
+  <svg id="canvas" viewBox="0 0 1110 220" preserveAspectRatio="xMidYMid meet">
+
+<g class="edges">
+<path d="M 230 110 C 275 110, 275 68, 320 68" class="edge needs" data-a="0" data-b="1"/>
+<path d="M 510 68 C 555 68, 555 110, 600 110" class="edge needs" data-a="1" data-b="3"/>
+<path d="M 230 110 C 275 110, 275 152, 320 152" class="edge needs" data-a="0" data-b="2"/>
+<path d="M 790 110 C 835 110, 835 110, 880 110" class="edge needs" data-a="3" data-b="4"/>
+<path d="M 510 152 C 695 152, 695 110, 880 110" class="edge needs" data-a="2" data-b="4"/>
+</g>
+<g class="cards">
+<g class="card" data-nid="0"><title>A</title><rect x="40" y="82" width="190" height="56" rx="10" class="card-rect" /><text x="52" y="104" class="card-name">A</text></g>
+<g class="card" data-nid="1"><title>B1</title><rect x="320" y="40" width="190" height="56" rx="10" class="card-rect" /><text x="332" y="62" class="card-name">B1</text></g>
+<g class="card" data-nid="2"><title>C</title><rect x="320" y="124" width="190" height="56" rx="10" class="card-rect" /><text x="332" y="146" class="card-name">C</text></g>
+<g class="card" data-nid="3"><title>B2</title><rect x="600" y="82" width="190" height="56" rx="10" class="card-rect" /><text x="612" y="104" class="card-name">B2</text></g>
+<g class="card" data-nid="4"><title>D</title><rect x="880" y="82" width="190" height="56" rx="10" class="card-rect" /><text x="892" y="104" class="card-name">D</text></g>
+</g>
+  </svg>
+</div>
+<script>
+(function () {
+  var svg = document.getElementById('canvas');
+  var stage = document.getElementById('stage');
+  var vb = { x: 0, y: 0, w: 1110, h: 220 };
+  function apply() { svg.setAttribute('viewBox', vb.x + ' ' + vb.y + ' ' + vb.w + ' ' + vb.h); }
+
+  // Zoom around the cursor.
+  stage.addEventListener('wheel', function (e) {
+    e.preventDefault();
+    var rect = svg.getBoundingClientRect();
+    var mx = vb.x + (e.clientX - rect.left) / rect.width * vb.w;
+    var my = vb.y + (e.clientY - rect.top) / rect.height * vb.h;
+    var k = e.deltaY < 0 ? 0.9 : 1.1;
+    vb.w *= k; vb.h *= k;
+    vb.x = mx - (mx - vb.x) * k;
+    vb.y = my - (my - vb.y) * k;
+    apply();
+  }, { passive: false });
+
+  // Drag to pan.
+  var panning = false, sx = 0, sy = 0, ox = 0, oy = 0;
+  stage.addEventListener('mousedown', function (e) {
+    panning = true; sx = e.clientX; sy = e.clientY; ox = vb.x; oy = vb.y;
+    stage.classList.add('grabbing');
+  });
+  window.addEventListener('mousemove', function (e) {
+    if (!panning) return;
+    var rect = svg.getBoundingClientRect();
+    vb.x = ox - (e.clientX - sx) / rect.width * vb.w;
+    vb.y = oy - (e.clientY - sy) / rect.height * vb.h;
+    apply();
+  });
+  window.addEventListener('mouseup', function () { panning = false; stage.classList.remove('grabbing'); });
+
+  // Lineage highlighting.
+  var edges = [[0,1],[1,3],[0,2],[3,4],[2,4]];
+  var preds = {}, succs = {};
+  edges.forEach(function (e) {
+    (succs[e[0]] = succs[e[0]] || []).push(e[1]);
+    (preds[e[1]] = preds[e[1]] || []).push(e[0]);
+  });
+  function reach(start, adj) {
+    var seen = {}, stack = [start];
+    while (stack.length) {
+      var n = stack.pop();
+      (adj[n] || []).forEach(function (m) { if (!seen[m]) { seen[m] = true; stack.push(m); } });
+    }
+    return seen;
+  }
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var edgeEls = Array.prototype.slice.call(document.querySelectorAll('.edge'));
+
+  function focus(nid) {
+    var related = {}; related[nid] = true;
+    var a = reach(nid, preds), b = reach(nid, succs);
+    Object.keys(a).forEach(function (k) { related[k] = true; });
+    Object.keys(b).forEach(function (k) { related[k] = true; });
+    cards.forEach(function (c) {
+      c.classList.toggle('dim', !related[c.getAttribute('data-nid')]);
+    });
+    edgeEls.forEach(function (el) {
+      var on = related[el.getAttribute('data-a')] && related[el.getAttribute('data-b')];
+      el.classList.toggle('dim', !on);
+    });
+  }
+  function reset() {
+    cards.forEach(function (c) { c.classList.remove('dim'); });
+    edgeEls.forEach(function (el) { el.classList.remove('dim'); });
+  }
+  cards.forEach(function (c) {
+    c.style.cursor = 'pointer';
+    c.addEventListener('click', function (e) { e.stopPropagation(); focus(c.getAttribute('data-nid')); });
+  });
+  stage.addEventListener('click', reset);
+})();
+</script>
+</body>
+</html>

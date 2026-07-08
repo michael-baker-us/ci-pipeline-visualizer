@@ -1,0 +1,9 @@
+{
+  "jobs": [
+    { "name": "A", "startedAt": "2026-01-01T00:00:00Z", "completedAt": "2026-01-01T00:00:01Z" },
+    { "name": "B1", "startedAt": "2026-01-01T00:00:01Z", "completedAt": "2026-01-01T00:00:02Z" },
+    { "name": "B2", "startedAt": "2026-01-01T00:00:02Z", "completedAt": "2026-01-01T00:00:03Z" },
+    { "name": "C", "startedAt": "2026-01-01T00:00:01Z", "completedAt": "2026-01-01T00:00:11Z" },
+    { "name": "D", "startedAt": "2026-01-01T00:00:11Z", "completedAt": "2026-01-01T00:00:12Z" }
+  ]
+}

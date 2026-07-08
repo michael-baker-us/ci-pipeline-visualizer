@@ -17,17 +17,9 @@
 
 import { computeLayout, type Layout } from "../layout.js";
 import type { PipelineModel } from "../model.js";
+import { formatDuration, type TimingOverlay } from "../timings.js";
 
-/**
- * Timing overlay consumed by the renderer. Produced by timings.ts (M5); when
- * absent the graph renders in its neutral, structure-only form.
- */
-export type TimingOverlay = {
-  /** Ordered job ids forming the longest-duration path. */
-  criticalPath: string[];
-  minDuration: number;
-  maxDuration: number;
-};
+export type { TimingOverlay };
 
 export type RenderOptions = {
   layout?: Layout;
@@ -268,19 +260,6 @@ function lerpColor(lo: [number, number, number], hi: [number, number, number], t
 
 function clamp01(t: number): number {
   return Math.max(0, Math.min(1, t));
-}
-
-export function formatDuration(ms: number): string {
-  if (ms < 1000) return `${Math.round(ms)}ms`;
-  const totalSec = Math.round(ms / 1000);
-  const h = Math.floor(totalSec / 3600);
-  const m = Math.floor((totalSec % 3600) / 60);
-  const s = totalSec % 60;
-  const parts: string[] = [];
-  if (h > 0) parts.push(`${h}h`);
-  if (m > 0) parts.push(`${m}m`);
-  if (s > 0 || parts.length === 0) parts.push(`${s}s`);
-  return parts.join(" ");
 }
 
 function truncate(s: string, max: number): string {

@@ -4,12 +4,16 @@ import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { parseGithub } from "../src/parse/github.js";
 import { renderSummary } from "../src/render/terminal.js";
+import { applyTimings } from "../src/timings.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
 
 function loadGithub(fixture: string) {
   const path = join(here, "fixtures", "github", `${fixture}.yml`);
   return parseGithub(readFileSync(path, "utf8"), { name: fixture });
+}
+function loadRun(name: string) {
+  return readFileSync(join(here, "fixtures", "runs", `${name}.json`), "utf8");
 }
 
 describe("terminal summary", () => {
@@ -24,6 +28,16 @@ describe("terminal summary", () => {
     expect(hasIssues).toBe(true);
     expect(text).toContain("Issues: 1");
     expect(text).toContain("dependency cycle:");
+  });
+
+  it("adds a critical-path line only when timings are present", () => {
+    const noTimings = renderSummary(loadGithub("diamond"), "diamond.yml");
+    expect(noTimings.text).not.toContain("Critical path");
+
+    const m = loadGithub("diamond");
+    applyTimings(m, loadRun("diamond"));
+    const withTimings = renderSummary(m, "diamond.yml");
+    expect(withTimings.text).toContain("Critical path 12s: A (1s) -> C (10s) -> D (1s)");
   });
 
   it("flags unknown needs", () => {
