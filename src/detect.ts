@@ -31,8 +31,9 @@ export function detectFlavor(filePath: string, yamlText: string): Source {
   const hasStages = "stages" in doc;
   const hasInclude = "include" in doc;
   const hasJobs = "jobs" in doc;
-  // `on:` may appear as the string key "on" or the boolean key true.
-  const hasOn = "on" in doc || true in (doc as Record<string | number, unknown>);
+  // `on:` unquoted parses as boolean true under YAML 1.1, which lands as the
+  // string key "true" on a plain object; look up both spellings.
+  const hasOn = "on" in doc || "true" in doc;
 
   if (hasJobs && hasOn) return "github";
   if (hasStages || hasInclude) return "gitlab";
